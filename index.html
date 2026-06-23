@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pac-Maze</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="brand">
+        <h1>PAC-MAZE</h1>
+        <p>Coma as bolinhas, fuja dos fantasmas.</p>
+      </div>
+
+      <div class="hud">
+        <div class="stat"><span class="label">Score</span><span id="scoreValue" class="value">0000</span></div>
+        <div class="stat"><span class="label">Vidas</span><span id="livesValue" class="value">3</span></div>
+        <button id="restartButton" class="restart-btn" type="button">Reiniciar</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="boardShell" class="board-shell" aria-label="Tabuleiro do jogo">
+        <canvas id="gameCanvas" width="1" height="1"></canvas>
+
+        <div id="overlay" class="overlay soft visible" aria-live="polite">
+          <div class="overlay-panel">
+            <h2 id="overlayTitle">PRONTO</h2>
+            <p id="overlayText">Use as setas para mover.</p>
+            <button id="overlayButton" type="button" hidden>Jogar novamente</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="mobile-controls" aria-label="Controles de toque">
+        <div class="pad">
+          <button type="button" data-dir="up" style="grid-column: 2; grid-row: 1;">UP</button>
+          <button type="button" data-dir="left" style="grid-column: 1; grid-row: 2;">LEFT</button>
+          <button type="button" data-dir="right" style="grid-column: 3; grid-row: 2;">RIGHT</button>
+          <button type="button" data-dir="down" style="grid-column: 2; grid-row: 3;">DOWN</button>
+        </div>
+      </section>
+
+      <p class="help">Setas do teclado no computador. No celular, use os botoes abaixo. Reinicie quando quiser.</p>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
